@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1 id="dev">Games</h1><p class="muted">Free, fun puzzle games for Android.</p><div id="apps"></div>
+<footer class="muted"><a href="privacy.html">Privacy Policy</a> · Contact: <span id="mail"></span></footer></div>
+<script>
+fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
+document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
+(a.playUrl?`<a class="btn" href="${a.playUrl}">Get it on Google Play</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
+</script></body></html>
