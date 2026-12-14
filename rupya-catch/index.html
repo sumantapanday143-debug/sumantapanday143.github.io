@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rupya Catch — Coin Catch Game</title>
+<meta name="description" content="Coins pakdo, bomb se bacho! 60 second ka mazedaar coin catch game. Catch the coins, avoid the bombs!">
+<meta name="theme-color" content="#102A43">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="title-wrap">
+      <img class="logo" src="icon.svg" alt="Rupya Catch logo" width="44" height="44">
+      <div>
+        <h1>Rupya Catch</h1>
+        <p class="tagline" data-i18n="tagline">Coins pakdo, bomb se bacho!</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="langBtn" class="chip-btn" type="button" aria-label="Language badlo / Change language">EN</button>
+      <button id="muteBtn" class="chip-btn" type="button" aria-label="Sound on/off">🔊</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="Score">
+    <div class="hud-box">
+      <span class="hud-label" data-i18n="score">Score</span>
+      <span id="scoreVal" class="hud-value">0</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label" data-i18n="best">Best</span>
+      <span id="bestVal" class="hud-value">0</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label" data-i18n="time">Time</span>
+      <span id="timeVal" class="hud-value">60</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label" data-i18n="lives">Life</span>
+      <span id="livesVal" class="hud-value">❤️❤️❤️</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label" data-i18n="level">Level</span>
+      <span id="levelVal" class="hud-value">1</span>
+    </div>
+  </section>
+
+  <section class="game-wrap" id="gameWrap">
+    <canvas id="gameCanvas" width="420" height="600" aria-label="Rupya Catch game"></canvas>
+
+    <div id="startPanel" class="panel">
+      <div class="panel-card">
+        <div class="big-coin">₹</div>
+        <h2 data-i18n="howTitle">Kaise khelein?</h2>
+        <ul class="how-list">
+          <li data-i18n="how1">🪙 Coin pakdo = +10 point</li>
+          <li data-i18n="how2">⭐ Sunehra coin = +50 point</li>
+          <li data-i18n="how3">💣 Bomb pakda = 1 life gayi!</li>
+          <li data-i18n="how4">👆 Finger / mouse ghumao, ya ← → dabao</li>
+          <li data-i18n="how5">⏱️ 60 second me sabse zyada score banao</li>
+        </ul>
+        <button id="startBtn" class="big-btn" type="button" data-i18n="play">▶ Khelo!</button>
+      </div>
+    </div>
+
+    <div id="pausePanel" class="panel hidden">
+      <div class="panel-card">
+        <h2 data-i18n="paused">Ruka hua hai</h2>
+        <button id="resumeBtn" class="big-btn" type="button" data-i18n="resume">▶ Phir shuru karo</button>
+      </div>
+    </div>
+
+    <div id="overPanel" class="panel hidden">
+      <div class="panel-card">
+        <h2 data-i18n="gameOver">Game Khatm!</h2>
+        <p class="final-score"><span data-i18n="yourScore">Tumhara score</span>: <strong id="finalScore">0</strong></p>
+        <p id="newBest" class="new-best hidden" data-i18n="newBest">🏆 Naya Best Score!</p>
+        <button id="rewardBtn" class="reward-btn" type="button" data-i18n="reward">🎁 Extra life ke liye ad dekho (demo)</button>
+        <button id="againBtn" class="big-btn" type="button" data-i18n="playAgain">↻ Phir khelo</button>
+        <button id="shareBtn" class="share-btn" type="button" data-i18n="share">📤 Score share karo</button>
+        <p id="shareMsg" class="share-msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button id="pauseBtn" class="ctl-btn" type="button" data-i18n="pause">⏸ Ruko</button>
+    <button id="restartBtn" class="ctl-btn" type="button" data-i18n="restart">↻ Restart</button>
+  </section>
+
+  <!-- AD SLOT 1: Bottom banner 320x50. Real AdSense ID ads-config.js me dalne par yahan real ad aayega. Tab tak demo placeholder dikhega. -->
+  <section class="ad-banner" id="adBanner" aria-label="Advertisement">
+    <span class="ad-tag">AD</span>
+    <span data-i18n="adHere">Ad yahan aayega / Your ad here</span>
+    <span class="ad-size">320×50</span>
+  </section>
+
+  <footer class="footer">
+    <span>Rupya Catch</span>
+    <span aria-hidden="true">•</span>
+    <a href="privacy.html" data-i18n="privacy">Privacy Policy</a>
+  </footer>
+</main>
+
+<!-- AD SLOT 2: Interstitial (rounds ke beech full-screen demo ad) -->
+<div id="interstitial" class="ad-modal hidden" role="dialog" aria-modal="true" aria-label="Advertisement">
+  <div class="ad-modal-card">
+    <span class="ad-tag">AD • DEMO</span>
+    <div class="ad-creative">
+      <div class="ad-creative-coin">₹</div>
+      <p data-i18n="interTitle">Yahan full-screen ad aayega</p>
+      <p class="ad-creative-sub" data-i18n="interSub">Real ad AdSense / AdMob approval ke baad dikhega</p>
+    </div>
+    <button id="interCloseBtn" class="big-btn" type="button" disabled>3…</button>
+  </div>
+</div>
+
+<!-- AD SLOT 3: Rewarded demo ad (extra life) -->
+<div id="rewarded" class="ad-modal hidden" role="dialog" aria-modal="true" aria-label="Rewarded advertisement demo">
+  <div class="ad-modal-card">
+    <span class="ad-tag">AD • DEMO</span>
+    <div class="ad-creative">
+      <div class="ad-creative-coin">❤️</div>
+      <p data-i18n="rewardTitle">Demo ad chal raha hai…</p>
+      <p class="ad-creative-sub" data-i18n="rewardSub">Khatm hote hi +1 life aur +20 second milenge</p>
+    </div>
+    <p id="rewardCount" class="reward-count">3</p>
+  </div>
+</div>
+
+<script src="ads-config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
