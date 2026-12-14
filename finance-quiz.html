@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Quiz Hindi me — SIP, EMI, FD, IPO | sumanpande Games</title>
+<meta name="description" content="10 sawalon ka Hindi/Hinglish finance quiz: SIP, EMI, mehengai, FD, IPO aur repo rate. Har jawab ke saath turant explanation. Sirf seekhne ke liye, financial advice nahi.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">sumanpande <span>Games</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#games">Games</a>
+      <a href="finance-quiz.html">Finance Quiz</a>
+      <a href="history-quiz.html">History Quiz</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page">Finance Quiz — paiso ki samajh test karo</h1>
+  <p class="lead">10 asaan sawal Hindi/Hinglish me. Har jawab chunte hi sahi jawab aur chhota explanation milega. Yeh quiz sirf seekhne ke liye hai, financial advice nahi.</p>
+
+  <div class="quiz-box" id="quizBox">
+    <div class="quiz-meta"><span id="qCount">Sawal 1 / 10</span><span id="qScore">Score: 0</span></div>
+    <div class="progress"><div id="qBar"></div></div>
+    <p class="q-text" id="qText"></p>
+    <div class="opts" id="qOpts"></div>
+    <div class="feedback" id="qFeed" role="status"></div>
+    <button class="btn" id="qNext" type="button" hidden>Agla sawal →</button>
+  </div>
+
+  <div class="quiz-box result" id="resultBox" hidden>
+    <h2>Quiz khatm!</h2>
+    <p class="score" id="finalScore"></p>
+    <p id="finalMsg"></p>
+    <button class="btn" id="qRestart" type="button">Dobara khelo</button>
+    <p><a href="articles.html">Finance articles padho →</a> &nbsp;•&nbsp; <a href="rupya-catch/">Rupya Catch khelo →</a></p>
+  </div>
+
+  <div class="info">Aur gehraai se seekhna hai? Padho: <a href="sip-kya-hai.html">SIP kya hai?</a> aur <a href="emi-kaise-banta-hai.html">EMI kaise banta hai?</a> — aur roz Hindi finance videos ke liye <a href="https://www.youtube.com/@IndianDocumentariesYT" target="_blank" rel="noopener">Indian Documentaries</a> channel dekho.</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="articles.html">Articles</a>
+    </nav>
+    <p>© 2026 sumanpande. Finance content sirf shiksha ke liye hai, financial advice nahi.</p>
+  </div>
+</footer>
+
+<script>
+var QUESTIONS = [
+  {q:"SIP ka full form kya hai?",
+   o:["Systematic Investment Plan","Savings in Post-office","Share Income Program","Simple Interest Plan"], a:0,
+   e:"SIP matlab Systematic Investment Plan — har mahine ek tay rakam mutual fund me lagana."},
+  {q:"EMI me har mahine bank ko kya-kya chukaya jata hai?",
+   o:["Sirf byaj (interest)","Sirf asal rakam (principal)","Asal rakam + byaj, dono ka hissa","Sirf processing fees"], a:2,
+   e:"Har EMI me principal aur interest dono hote hain. Shuru me interest ka hissa zyada, baad me principal ka."},
+  {q:"Agar mehengai (inflation) 6% hai aur aapki FD par 5% byaj mil raha hai, to asal me aapke paise ki kharidne ki taakat…",
+   o:["Badh rahi hai","Ghat rahi hai","Bilkul same hai","Double ho rahi hai"], a:1,
+   e:"5% byaj − 6% mehengai = lagbhag −1% asal return. Paisa badha, lekin usse kharid sakne wali cheezein kam ho gayin."},
+  {q:"Repo rate kya hota hai?",
+   o:["Bank jo rate graahak ko deta hai","RBI jis rate par bankon ko karz deta hai","Share bazaar ka rate","Dollar ka rate"], a:1,
+   e:"Repo rate woh byaj dar hai jis par RBI bankon ko chhoti avadhi ka karz deta hai. Isi se loan ki EMI par asar padta hai."},
+  {q:"FD (Fixed Deposit) me paisa…",
+   o:["Roz nikal sakte hain bina nuksan","Ek tay samay ke liye rakha jata hai aur tay byaj milta hai","Share bazaar me lagta hai","Sirf sona kharidne ke kaam aata hai"], a:1,
+   e:"FD me rakam ek fixed samay ke liye bank me rakhi jati hai aur pehle se tay byaj milta hai. Samay se pehle todne par aam taur par byaj kam milta hai."},
+  {q:"IPO ka matlab kya hai?",
+   o:["Company ka band hona","Company ka pehli baar aam janta ko share bechna","Bank ka naya loan","Sarkar ka tax"], a:1,
+   e:"IPO matlab Initial Public Offering — jab koi company pehli baar apne share aam investors ko bechti hai."},
+  {q:"Compound interest (chakravriddhi byaj) ki khaasiyat kya hai?",
+   o:["Byaj sirf asal rakam par milta hai","Byaj par bhi byaj milta hai","Byaj kabhi milta hi nahi","Byaj sirf pehle saal milta hai"], a:1,
+   e:"Compound interest me byaj asal rakam me jud jata hai, phir agle samay byaj us badi rakam par banta hai. Isi liye lambe samay me paisa tezi se badhta hai."},
+  {q:"Emergency fund aam taur par kitna rakhna samajhdari mana jata hai?",
+   o:["Ek din ka kharcha","3 se 6 mahine ka kharcha","10 saal ka kharcha","Emergency fund ki zaroorat nahi"], a:1,
+   e:"Naukri ya aamdani rukne jaisi sthiti ke liye 3–6 mahine ke kharche ke barabar rakam asaan se milne wali jagah (jaise savings account) me rakhna aam salah hai."},
+  {q:"Diversification ka matlab hai…",
+   o:["Saara paisa ek hi share me lagana","Paisa alag-alag jagah baant kar lagana","Paisa ghar me chhupa kar rakhna","Roz share kharidna-bechna"], a:1,
+   e:"Paisa alag-alag assets me baantne se ek jagah ke nuksan ka asar poore paise par kam padta hai. Kahawat hai — saare ande ek tokri me mat rakho."},
+  {q:"Credit card ka sirf 'minimum due' bharne se kya hota hai?",
+   o:["Poora bill khatm ho jata hai","Bachi hui rakam par byaj lagta rehta hai","Bank inaam deta hai","Card band ho jata hai"], a:1,
+   e:"Minimum due sirf chhota hissa hota hai. Bachi rakam par aam taur par uncha byaj lagta hai, isliye poora bill samay par bharna behtar hai."}
+];
+
+var idx = 0, score = 0, answered = false;
+var qCount = document.getElementById('qCount'), qScore = document.getElementById('qScore'),
+    qBar = document.getElementById('qBar'), qText = document.getElementById('qText'),
+    qOpts = document.getElementById('qOpts'), qFeed = document.getElementById('qFeed'),
+    qNext = document.getElementById('qNext'), quizBox = document.getElementById('quizBox'),
+    resultBox = document.getElementById('resultBox');
+
+function render(){
+  answered = false;
+  var item = QUESTIONS[idx];
+  qCount.textContent = 'Sawal ' + (idx+1) + ' / ' + QUESTIONS.length;
+  qScore.textContent = 'Score: ' + score;
+  qBar.style.width = (idx / QUESTIONS.length * 100) + '%';
+  qText.textContent = item.q;
+  qFeed.className = 'feedback'; qFeed.textContent = '';
+  qNext.hidden = true;
+  qOpts.innerHTML = '';
+  item.o.forEach(function(text, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = text;
+    b.addEventListener('click', function(){ choose(i, b); });
+    qOpts.appendChild(b);
+  });
+}
+function choose(i, btn){
+  if (answered) return;
+  answered = true;
+  var item = QUESTIONS[idx];
+  var buttons = qOpts.querySelectorAll('button');
+  buttons.forEach(function(b){ b.disabled = true; });
+  buttons[item.a].classList.add('correct');
+  if (i === item.a){
+    score++;
+    qFeed.className = 'feedback good';
+    qFeed.textContent = 'Sahi jawab! ' + item.e;
+  } else {
+    btn.classList.add('wrong');
+    qFeed.className = 'feedback bad';
+    qFeed.textContent = 'Galat. Sahi jawab upar hare rang me hai. ' + item.e;
+  }
+  qScore.textContent = 'Score: ' + score;
+  qNext.textContent = (idx === QUESTIONS.length - 1) ? 'Result dekho →' : 'Agla sawal →';
+  qNext.hidden = false;
+}
+qNext.addEventListener('click', function(){
+  idx++;
+  if (idx >= QUESTIONS.length){
+    quizBox.hidden = true;
+    resultBox.hidden = false;
+    document.getElementById('finalScore').textContent = score + ' / ' + QUESTIONS.length;
+    var msg = score >= 8 ? 'Bahut badhiya! Aapki finance ki samajh mazboot hai.' :
+              score >= 5 ? 'Achha khela! Thoda aur padho, score aur badhega.' :
+                           'Koi baat nahi — seekhna yahin se shuru hota hai. Articles padh kar dobara try karo.';
+    document.getElementById('finalMsg').textContent = msg;
+  } else {
+    render();
+  }
+});
+document.getElementById('qRestart').addEventListener('click', function(){
+  idx = 0; score = 0;
+  resultBox.hidden = true;
+  quizBox.hidden = false;
+  render();
+});
+render();
+</script>
+</body>
+</html>

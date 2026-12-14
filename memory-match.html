@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Match — Free Card Matching Game | sumanpande Games</title>
+<meta name="description" content="Play Memory Match free in your browser: flip 16 cards, find 8 matching symbol pairs in as few moves and as little time as you can. No download, no sign-up.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">sumanpande <span>Games</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#games">Games</a>
+      <a href="finance-quiz.html">Finance Quiz</a>
+      <a href="history-quiz.html">History Quiz</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page">Memory Match</h1>
+  <p class="lead">16 cards, 8 symbol pairs. Tap two cards to flip them — if the symbols match, the pair stays open. Find all 8 pairs in as few moves and as little time as you can. Cards ki jagah yaad rakho, yahi asli khel hai!</p>
+
+  <div class="mem-meta">
+    <span>Moves: <span id="moves">0</span></span>
+    <span>Pairs found: <span id="pairs">0</span> / 8</span>
+    <span>Time: <span id="timer">0</span>s</span>
+  </div>
+
+  <div class="mem-grid" id="grid" aria-label="Memory match cards"></div>
+
+  <div class="win" id="winBox" role="status"></div>
+  <button class="btn" id="restartBtn" type="button">Restart / Dobara khelo</button>
+
+  <h2>How to play</h2>
+  <ul>
+    <li>Tap any card to flip it over, then tap a second card.</li>
+    <li>If both symbols are the same, the pair is matched and stays face up.</li>
+    <li>If they differ, both cards flip back — remember where they were!</li>
+    <li>The timer starts on your first flip. Fewer moves and less time means a better score.</li>
+  </ul>
+  <p>Pasand aaya? Hamara dusra game bhi khelo: <a href="rupya-catch/">Rupya Catch — coins pakdo, bomb se bacho!</a></p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="articles.html">Articles</a>
+    </nav>
+    <p>© 2026 sumanpande. Free games, finance learning and history — for everyone.</p>
+  </div>
+</footer>
+
+<script>
+var SYMBOLS = ['★','♥','●','▲','◆','✿','☀','♞'];
+var grid = document.getElementById('grid'),
+    movesEl = document.getElementById('moves'),
+    pairsEl = document.getElementById('pairs'),
+    timerEl = document.getElementById('timer'),
+    winBox = document.getElementById('winBox');
+var first = null, lock = false, moves = 0, pairs = 0,
+    seconds = 0, timerId = null, started = false;
+
+function shuffle(arr){
+  for (var i = arr.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function startTimer(){
+  if (started) return;
+  started = true;
+  timerId = setInterval(function(){
+    seconds++;
+    timerEl.textContent = seconds;
+  }, 1000);
+}
+function flip(card){
+  if (lock || card.classList.contains('open') || card.classList.contains('matched')) return;
+  startTimer();
+  card.classList.add('open');
+  card.textContent = card.dataset.symbol;
+  if (!first){
+    first = card;
+    return;
+  }
+  moves++;
+  movesEl.textContent = moves;
+  if (first.dataset.symbol === card.dataset.symbol){
+    first.classList.add('matched');
+    card.classList.add('matched');
+    first = null;
+    pairs++;
+    pairsEl.textContent = pairs;
+    if (pairs === SYMBOLS.length){
+      clearInterval(timerId);
+      winBox.textContent = 'You win! Saari 8 jodiyan mil gayin — ' + moves + ' moves me, ' + seconds + ' second me. Dobara khel kar apna record todo!';
+      winBox.classList.add('show');
+    }
+  } else {
+    lock = true;
+    var a = first, b = card;
+    first = null;
+    setTimeout(function(){
+      a.classList.remove('open'); a.textContent = '?';
+      b.classList.remove('open'); b.textContent = '?';
+      lock = false;
+    }, 750);
+  }
+}
+function setup(){
+  clearInterval(timerId);
+  first = null; lock = false; moves = 0; pairs = 0; seconds = 0; started = false;
+  movesEl.textContent = '0'; pairsEl.textContent = '0'; timerEl.textContent = '0';
+  winBox.classList.remove('show'); winBox.textContent = '';
+  grid.innerHTML = '';
+  shuffle(SYMBOLS.concat(SYMBOLS)).forEach(function(sym){
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'mem-card';
+    card.dataset.symbol = sym;
+    card.textContent = '?';
+    card.setAttribute('aria-label', 'Hidden card');
+    card.addEventListener('click', function(){ flip(card); });
+    grid.appendChild(card);
+  });
+}
+document.getElementById('restartBtn').addEventListener('click', setup);
+setup();
+</script>
+</body>
+</html>

@@ -1,9 +1,119 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Games</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1 id="dev">Games</h1><p class="muted">Free, fun puzzle games for Android.</p><div id="apps"></div>
-<footer class="muted"><a href="privacy.html">Privacy Policy</a> · Contact: <span id="mail"></span></footer></div>
-<script>
-fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
-document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
-(a.playUrl?`<a class="btn" href="${a.playUrl}">Get it on Google Play</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sumanpande Games — Free Games, Finance Quiz aur America History Quiz</title>
+<meta name="description" content="Free mobile-friendly games, Hindi finance quiz aur articles for India, and an English American history quiz — by sumanpande, maker of Indian Documentaries and American History Vault.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">sumanpande <span>Games</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="#games">Games</a>
+      <a href="finance-quiz.html">Finance Quiz</a>
+      <a href="history-quiz.html">History Quiz</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Free games khelo, paisa samjho, America ki history jaano</h1>
+    <p>Welcome! Yeh website Suman (sumanpande) ki hai. Yahan aapko milenge free, mobile-friendly games jo bina download kiye browser me chalte hain, India ke liye Hindi/Hinglish me finance quiz aur asaan articles, aur USA audience ke liye English me American history quiz.</p>
+    <p>No account, no sign-up — bas page kholo aur khelo ya seekho.</p>
+    <a class="cta" href="rupya-catch/">Rupya Catch khelo</a>
+    <a class="cta alt" href="finance-quiz.html">Finance Quiz shuru karo</a>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2 id="games">Games — bina download, seedha browser me</h2>
+  <p class="lead">Dono games phone aur computer dono par chalte hain. Score aapke apne device par hi save hota hai.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Game • Hindi / English</span>
+      <h3>Rupya Catch</h3>
+      <p>60 second me jitne ho sake coins pakdo. Aam coin ke 10 point, sunehre coin ke 50 point — lekin bomb pakda to ek life gayi! Finger ya mouse ghumao, basket coins ke neeche le jao, aur apna best score banao.</p>
+      <a class="go" href="rupya-catch/">Abhi khelo →</a>
+    </div>
+    <div class="card">
+      <span class="tag">Game • Memory</span>
+      <h3>Memory Match</h3>
+      <p>16 cards, 8 jodiyan. Do cards palto — agar symbols mil gaye to jodi ban gayi. Kam moves aur kam time me saari jodiyan dhundho. Dimag ki achhi exercise hai, bachcho aur bado dono ke liye.</p>
+      <a class="go" href="memory-match.html">Abhi khelo →</a>
+    </div>
+    <div class="card">
+      <span class="tag badge-soon">Android • Coming Soon</span>
+      <h3>Color Sort Mania</h3>
+      <p>sumanpande ka free puzzle game for Android — rang-birangi balls ko sahi tubes me sort karo. Yeh game jald hi Google Play par aa raha hai. Tab tak upar wale browser games khelo!</p>
+      <span class="go">Coming soon on Google Play</span>
+    </div>
+  </div>
+
+  <h2>Seekho — Quiz aur Articles</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Quiz • Hindi / Hinglish</span>
+      <h3>Finance Quiz</h3>
+      <p>SIP, EMI, mehengai (inflation), FD, IPO aur repo rate — 10 asaan sawal, har jawab ke saath turant samjhaya gaya explanation. Apni paiso ki samajh test karo.</p>
+      <a class="go" href="finance-quiz.html">Quiz shuru karo →</a>
+    </div>
+    <div class="card">
+      <span class="tag">Quiz • English</span>
+      <h3>American History Quiz</h3>
+      <p>Ten questions on modern America — from the first iPhone and Hurricane Katrina to the Moon missions and America at 250 in 2026. Instant feedback after every answer.</p>
+      <a class="go" href="history-quiz.html">Start the quiz →</a>
+    </div>
+    <div class="card">
+      <span class="tag">Articles</span>
+      <h3>Asaan bhasha me articles</h3>
+      <p>SIP kya hai, EMI kaise banta hai, aur America ke 250 saal (2026) — chhote, saaf articles bina mushkil shabdon ke. Har article me example ke saath samjhaya gaya hai.</p>
+      <a class="go" href="articles.html">Articles padho →</a>
+    </div>
+  </div>
+
+  <h2>Hamare YouTube Channels</h2>
+  <p class="lead">Yeh website do YouTube channels ke saath judi hai. Videos pasand aayein to subscribe zaroor karein.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">YouTube • Hindi</span>
+      <h3>Indian Documentaries</h3>
+      <p>India ke paiso ki kahani Hindi me — bank, bazaar, mehengai, IPO aur itihaas ke bade finance mod, documentary style me samjhaye gaye.</p>
+      <a class="go" href="https://www.youtube.com/@IndianDocumentariesYT" target="_blank" rel="noopener">Channel dekho →</a>
+    </div>
+    <div class="card">
+      <span class="tag">YouTube • English</span>
+      <h3>American History Vault</h3>
+      <p>Stories from modern America in clear English — the events, people and turning points that shaped the United States from 2000 to today.</p>
+      <a class="go" href="https://www.youtube.com/@AmericanHistoryVaultUSA" target="_blank" rel="noopener">Watch the channel →</a>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>Ek zaroori baat:</strong> Yahan ka finance content sirf seekhne ke liye hai, yeh financial advice nahi hai. Nivesh (investment) ka koi bhi faisla lene se pehle apni jaanch karein ya kisi registered advisor se salah lein.
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="articles.html">Articles</a>
+    </nav>
+    <p>© 2026 sumanpande. Free games, finance seekhna aur history — sabke liye.</p>
+    <p class="small">Finance content is for education only, not financial advice.</p>
+  </div>
+</footer>
+</body>
+</html>

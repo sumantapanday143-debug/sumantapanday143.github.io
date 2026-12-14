@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sumantapanday143-debug.github.io/sumantapanday143.github.io/sitemap.xml

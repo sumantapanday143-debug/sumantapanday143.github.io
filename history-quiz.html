@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American History Quiz — 10 Questions | sumanpande Games</title>
+<meta name="description" content="A 10-question English quiz on modern American history: the Declaration of Independence, Hurricane Katrina, the first iPhone, Apollo 11, Mars rovers and America at 250.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">sumanpande <span>Games</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#games">Games</a>
+      <a href="finance-quiz.html">Finance Quiz</a>
+      <a href="history-quiz.html">History Quiz</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page">American History Quiz</h1>
+  <p class="lead">Ten questions, mostly from modern America (2000–2025) with a few classics. You get instant feedback and a short explanation after every answer.</p>
+
+  <div class="quiz-box" id="quizBox">
+    <div class="quiz-meta"><span id="qCount">Question 1 / 10</span><span id="qScore">Score: 0</span></div>
+    <div class="progress"><div id="qBar"></div></div>
+    <p class="q-text" id="qText"></p>
+    <div class="opts" id="qOpts"></div>
+    <div class="feedback" id="qFeed" role="status"></div>
+    <button class="btn" id="qNext" type="button" hidden>Next question →</button>
+  </div>
+
+  <div class="quiz-box result" id="resultBox" hidden>
+    <h2>Quiz complete!</h2>
+    <p class="score" id="finalScore"></p>
+    <p id="finalMsg"></p>
+    <button class="btn" id="qRestart" type="button">Play again</button>
+    <p><a href="america-at-250.html">Read: America at 250 →</a> &nbsp;•&nbsp; <a href="memory-match.html">Play Memory Match →</a></p>
+  </div>
+
+  <div class="info">Enjoy history stories? Watch <a href="https://www.youtube.com/@AmericanHistoryVaultUSA" target="_blank" rel="noopener">American History Vault</a> on YouTube for documentary-style videos about modern America.</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="articles.html">Articles</a>
+    </nav>
+    <p>© 2026 sumanpande. Free games, finance learning and history — for everyone.</p>
+  </div>
+</footer>
+
+<script>
+var QUESTIONS = [
+  {q:"In which year was the United States Declaration of Independence adopted?",
+   o:["1492","1776","1865","1945"], a:1,
+   e:"The Declaration of Independence was adopted on July 4, 1776 — the date Americans celebrate every Independence Day."},
+  {q:"Hurricane Katrina devastated New Orleans and the Gulf Coast in which year?",
+   o:["2001","2005","2012","2020"], a:1,
+   e:"Katrina struck in August 2005. Flooding in New Orleans made it one of the costliest natural disasters in U.S. history."},
+  {q:"Apple released the first iPhone in which year?",
+   o:["2004","2007","2010","2015"], a:1,
+   e:"The first iPhone went on sale in June 2007 and changed how the world uses phones."},
+  {q:"Barack Obama was first elected President of the United States in…",
+   o:["2004","2008","2012","2016"], a:1,
+   e:"Obama won the 2008 election and took office in January 2009 as the first African American president."},
+  {q:"Who was the first person to walk on the Moon, in 1969?",
+   o:["Buzz Aldrin","Yuri Gagarin","Neil Armstrong","John Glenn"], a:2,
+   e:"Neil Armstrong stepped onto the Moon on July 20, 1969, during NASA's Apollo 11 mission. Buzz Aldrin followed minutes later."},
+  {q:"NASA's Curiosity rover landed on Mars in which year?",
+   o:["2004","2008","2012","2018"], a:2,
+   e:"Curiosity landed in Gale Crater in August 2012 and has been exploring Mars ever since."},
+  {q:"In December 2015, SpaceX achieved a first in rocket history. What was it?",
+   o:["First rocket to reach the Moon","First successful landing of an orbital-class rocket booster","First private space station","First crewed flight to Mars"], a:1,
+   e:"A Falcon 9 first-stage booster returned and landed upright after launching satellites — a key step toward reusable rockets."},
+  {q:"The September 11 attacks in the United States happened in which year?",
+   o:["1999","2001","2003","2011"], a:1,
+   e:"The attacks took place on September 11, 2001, and reshaped American security, travel and foreign policy."},
+  {q:"NASA's Artemis I mission in 2022 sent which spacecraft around the Moon without a crew?",
+   o:["Apollo","Gemini","Orion","Dragon"], a:2,
+   e:"Artemis I flew the Orion capsule on an uncrewed trip around the Moon to test systems for future crewed missions."},
+  {q:"America celebrates its 250th anniversary (the Semiquincentennial) in which year?",
+   o:["2024","2025","2026","2030"], a:2,
+   e:"1776 + 250 = 2026. Celebrations are planned across the United States throughout 2026."}
+];
+
+var idx = 0, score = 0, answered = false;
+var qCount = document.getElementById('qCount'), qScore = document.getElementById('qScore'),
+    qBar = document.getElementById('qBar'), qText = document.getElementById('qText'),
+    qOpts = document.getElementById('qOpts'), qFeed = document.getElementById('qFeed'),
+    qNext = document.getElementById('qNext'), quizBox = document.getElementById('quizBox'),
+    resultBox = document.getElementById('resultBox');
+
+function render(){
+  answered = false;
+  var item = QUESTIONS[idx];
+  qCount.textContent = 'Question ' + (idx+1) + ' / ' + QUESTIONS.length;
+  qScore.textContent = 'Score: ' + score;
+  qBar.style.width = (idx / QUESTIONS.length * 100) + '%';
+  qText.textContent = item.q;
+  qFeed.className = 'feedback'; qFeed.textContent = '';
+  qNext.hidden = true;
+  qOpts.innerHTML = '';
+  item.o.forEach(function(text, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = text;
+    b.addEventListener('click', function(){ choose(i, b); });
+    qOpts.appendChild(b);
+  });
+}
+function choose(i, btn){
+  if (answered) return;
+  answered = true;
+  var item = QUESTIONS[idx];
+  var buttons = qOpts.querySelectorAll('button');
+  buttons.forEach(function(b){ b.disabled = true; });
+  buttons[item.a].classList.add('correct');
+  if (i === item.a){
+    score++;
+    qFeed.className = 'feedback good';
+    qFeed.textContent = 'Correct! ' + item.e;
+  } else {
+    btn.classList.add('wrong');
+    qFeed.className = 'feedback bad';
+    qFeed.textContent = 'Not quite — the correct answer is highlighted in green. ' + item.e;
+  }
+  qScore.textContent = 'Score: ' + score;
+  qNext.textContent = (idx === QUESTIONS.length - 1) ? 'See result →' : 'Next question →';
+  qNext.hidden = false;
+}
+qNext.addEventListener('click', function(){
+  idx++;
+  if (idx >= QUESTIONS.length){
+    quizBox.hidden = true;
+    resultBox.hidden = false;
+    document.getElementById('finalScore').textContent = score + ' / ' + QUESTIONS.length;
+    var msg = score >= 8 ? 'Excellent — you really know your American history!' :
+              score >= 5 ? 'Good job! A few more stories and you will ace it.' :
+                           'Every historian starts somewhere. Read the article below and try again!';
+    document.getElementById('finalMsg').textContent = msg;
+  } else {
+    render();
+  }
+});
+document.getElementById('qRestart').addEventListener('click', function(){
+  idx = 0; score = 0;
+  resultBox.hidden = true;
+  quizBox.hidden = false;
+  render();
+});
+render();
+</script>
+</body>
+</html>

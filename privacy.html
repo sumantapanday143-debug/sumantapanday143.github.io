@@ -1,20 +1,75 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>Privacy Policy</h1><p class="muted">Last updated: <span id="date"></span></p>
-<p>This privacy policy applies to the Android apps (<b class="apps">our apps</b>) made by <b class="dev">the developer</b> ("we"). Our apps are free games.</p>
-<h2>Information we collect</h2>
-<p>We do not ask for your name, email, phone number or any account. Your game progress (levels, coins, settings) is saved only on your device.</p>
-<h2>Advertising (Google AdMob)</h2>
-<p>Our apps show ads from Google AdMob. Google may collect and use information such as your device's advertising ID, IP address, approximate location, device information and how you interact with ads, to show ads, measure them and prevent fraud. Learn more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. You can reset or delete your advertising ID or opt out of personalised ads in your Android settings (Settings &gt; Google &gt; Ads / Privacy &gt; Ads). Users in the EEA, UK and Switzerland are asked for consent before personalised ads are shown.</p>
-<h2>Third-party services</h2><ul><li><a href="https://policies.google.com/privacy">Google Play Services</a></li><li><a href="https://support.google.com/admob/answer/6128543">Google AdMob</a></li></ul>
-<h2>Children</h2><p>Our apps are not directed at children under 13, and we do not knowingly collect personal information from children.</p>
-<h2>Data deletion</h2><p>All game data is stored on your device. Uninstalling the app deletes it. For any question, email us and we will reply.</p>
-<h2>Changes</h2><p>We may update this policy. Changes are posted on this page.</p>
-<h2>Contact</h2><p>Email: <a class="mail" href="#">email</a></p>
-<p><a href="index.html">Back</a></p></div>
-<script>
-document.getElementById('date').textContent=new Date(document.lastModified).toISOString().slice(0,10);
-fetch('site.json').then(r=>r.json()).then(s=>{document.querySelectorAll('.dev').forEach(e=>e.textContent=s.developerName);
-document.querySelectorAll('.apps').forEach(e=>e.textContent=s.apps.map(a=>a.name).join(', '));
-document.querySelectorAll('.mail').forEach(e=>{e.textContent=s.email;e.href='mailto:'+s.email})});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — sumanpande Games</title>
+<meta name="description" content="Privacy policy for sumanpande Games website, Rupya Catch and Android apps: what data is (and is not) collected, Google AdSense/AdMob ads and cookies, and how to opt out of personalised ads.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">sumanpande <span>Games</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#games">Games</a>
+      <a href="finance-quiz.html">Finance Quiz</a>
+      <a href="history-quiz.html">History Quiz</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page">Privacy Policy</h1>
+  <p class="lead">Last updated: 14 December 2026. Yeh policy is website, is par chalne wale games (jaise Rupya Catch aur Memory Match) aur sumanpande ke Android apps par lagu hoti hai.</p>
+
+  <article>
+    <h2>1. Hum khud koi personal data nahi lete</h2>
+    <p>Is website par koi account, sign-up ya form nahi hai. Hum aapka naam, email, phone number ya location collect nahi karte, aur na hi aapko track karne ke liye apni taraf se koi analytics ya tracking script lagate hain.</p>
+    <p>Games me aapka <strong>best score</strong> aapke apne browser ke <em>localStorage</em> me save hota hai, taaki agli baar aapko apna purana score dikhe. Yeh jaankari aapke device se bahar kahin nahi jati. Aap chahein to browser ki settings se site data saaf karke ise kabhi bhi mita sakte hain.</p>
+
+    <h2>2. Ads — Google AdSense aur AdMob</h2>
+    <p>Is website aur hamare games/apps me Google ke vigyapan (Google AdSense website par, Google AdMob Android apps me) dikh sakte hain. Ads dikhane ke liye Google aur uske partners <strong>cookies</strong> aur device identifiers ka istemal kar sakte hain, jisse aapko aapki ruchi ke hisaab se ads dikhaye ja sakte hain (personalised ads).</p>
+    <ul>
+      <li>Google dwara ads ke liye data ke istemal ki jaankari yahan hai: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a></li>
+      <li>Personalised ads band karne ke liye: <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a> par jayein, ya <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info/choices</a> ka istemal karein.</li>
+      <li>Aap apne browser ki settings se cookies ko rok ya mita bhi sakte hain. Cookies band karne se website aur games phir bhi chalte rahenge; bas ads aapki ruchi ke hisaab se nahi dikhenge.</li>
+    </ul>
+    <p>Android apps me AdMob device ke advertising ID ka istemal kar sakta hai. Aap phone ki Settings → Privacy → Ads se advertising ID reset ya personalised ads band kar sakte hain.</p>
+
+    <h2>3. Hosting</h2>
+    <p>Yeh website GitHub Pages par host hai. Jab aap page kholte hain, to hosting provider (GitHub) apne server logs me aam technical jaankari — jaise IP address aur browser type — suraksha aur seva chalane ke liye rakh sakta hai. Is par hamara niyantran nahi hai; GitHub ki privacy jaankari unki apni website par uplabdh hai.</p>
+
+    <h2>4. Bahari links</h2>
+    <p>Is website par YouTube jaise bahari websites ke links hain. Un websites par jane ke baad unki apni privacy policies lagu hoti hain.</p>
+
+    <h2>5. Bachche</h2>
+    <p>Hamare games aam audience ke liye hain aur hum jaan-bujh kar 13 saal se kam umar ke bachcho se koi personal jaankari collect nahi karte. Agar aapko lagta hai ki kisi bachche ne hamein koi jaankari bheji hai, to kripya hamein email karein — hum use mita denge.</p>
+
+    <h2>6. Aapke adhikar aur sampark</h2>
+    <p>Kyunki hum khud aapka personal data collect hi nahi karte, isliye hamare paas mitane ya dene ke liye aapka koi data maujood nahi hota. Phir bhi privacy ke baare me koi bhi sawal ho, to email karein: <a href="mailto:sumantapanday143@gmail.com">sumantapanday143@gmail.com</a></p>
+
+    <h2>7. Policy me badlav</h2>
+    <p>Yeh policy samay-samay par update ho sakti hai. Badlav isi page par "Last updated" tareekh ke saath dikhaya jayega.</p>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="articles.html">Articles</a>
+    </nav>
+    <p>© 2026 sumanpande. Free games, finance seekhna aur history — sabke liye.</p>
+  </div>
+</footer>
+</body>
+</html>
