@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Mithaas Match — Free Candy Match Game | sumanpande Games</title>
 <meta name="description" content="Mithaas Match: free match-3 candy puzzle game. Rang-birangi mithaas milao, special candy banao, combo karo, level paar karo — bina download, browser me khelo.">
+<meta name="theme-color" content="#c2185b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mithaas Match">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4485511012427971" crossorigin="anonymous"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -59,6 +67,7 @@ a{color:#ffe082}footer{margin-top:16px;font-size:13px;opacity:.9}
 <body>
 <h1>🍬 Mithaas Match</h1>
 <p class="sub">Teen ya zyada ek jaise rang milao, special candy banao!<br>Match 3+ candies, make combos, clear the level.</p>
+<button class="act" id="installBtn" style="display:none;margin-bottom:12px;background:linear-gradient(90deg,#ffd54f,#ff8a65);color:#6a1040">📲 App Install Karo / Install App</button>
 <div class="hud">
   <div class="pill"><small>Score</small><span id="score">0</span></div>
   <div class="pill"><small>Level</small><span id="level">1</span></div>
@@ -173,6 +182,13 @@ $('hintBtn').onclick=()=>{if(busy)return;const m=findMove();if(m){draw(null,null
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Sound: On':'🔇 Sound: Off'};
 $('music').onclick=toggleMusic;
 makeGrid();draw();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('installBtn');if(b)b.style.display='block'});
+document.addEventListener('click',async e=>{if(e.target&&e.target.id==='installBtn'&&deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;e.target.style.display='none'}});
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.style.display='none'});
 </script>
 </body>
 </html>
