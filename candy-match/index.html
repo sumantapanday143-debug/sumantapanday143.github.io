@@ -4,87 +4,174 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Mithaas Match — Free Candy Match Game | sumanpande Games</title>
-<meta name="description" content="Mithaas Match: free match-3 candy puzzle game. Rang-birangi mithaas milao, combo banao, level paar karo — bina download, browser me khelo.">
+<meta name="description" content="Mithaas Match: free match-3 candy puzzle game. Rang-birangi mithaas milao, special candy banao, combo karo, level paar karo — bina download, browser me khelo.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4485511012427971" crossorigin="anonymous"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#3b1054,#7b1e5e 55%,#c2185b);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 10px 30px}
-h1{margin:6px 0 2px;font-size:clamp(26px,6vw,40px);letter-spacing:.5px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.sub{opacity:.92;margin:0 0 12px;font-size:15px;text-align:center}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 10px 30px;background:radial-gradient(900px 500px at 20% -10%,#ff8a65aa,transparent),radial-gradient(800px 500px at 90% 0,#ba68c8aa,transparent),linear-gradient(160deg,#2d0a45,#7b1e5e 55%,#c2185b)}
+h1{margin:4px 0 2px;font-size:clamp(28px,7vw,42px);text-shadow:0 3px 0 rgba(0,0,0,.3);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-1deg)}}
+.sub{opacity:.95;margin:0 0 12px;font-size:15px;text-align:center}
 .hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
-.pill{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;min-width:104px;text-align:center}
-.pill small{display:block;font-weight:600;font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:1px}
-#board{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;width:min(94vw,460px);aspect-ratio:1;background:rgba(0,0,0,.28);padding:8px;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.4);touch-action:none}
-.cell{border:none;border-radius:22%;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s;padding:0}
-.cell::after{content:'';position:absolute;inset:14% 14% auto 14%;height:34%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-18deg)}
-.cell.sel{box-shadow:0 0 0 3px #fff,0 0 16px 4px #ffe082;transform:scale(1.1);z-index:2}
-.cell.pop{transform:scale(0);transition:transform .22s}
-.c0{background:radial-gradient(circle at 35% 30%,#ff8a80,#e53935 70%)}
-.c1{background:radial-gradient(circle at 35% 30%,#ffe082,#fb8c00 70%);border-radius:50%}
-.c2{background:radial-gradient(circle at 35% 30%,#fff59d,#fdd835 70%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.c3{background:radial-gradient(circle at 35% 30%,#a5d6a7,#43a047 70%)}
-.c4{background:radial-gradient(circle at 35% 30%,#90caf9,#1e88e5 70%);border-radius:50% 50% 50% 8px}
-.c5{background:radial-gradient(circle at 35% 30%,#ce93d8,#8e24aa 70%);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-.bar{width:min(94vw,460px);height:14px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden;margin:12px 0 4px}
-#fill{height:100%;width:0;background:linear-gradient(90deg,#ffd54f,#ff8a65);transition:width .4s}
-#msg{min-height:26px;font-weight:800;font-size:19px;text-shadow:0 2px 0 rgba(0,0,0,.3);text-align:center}
-.btns{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center}
-button.act{background:#fff;color:#ad1457;border:none;font-weight:800;font-size:16px;padding:11px 22px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.3)}
-button.act:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
-.how{max-width:460px;background:rgba(255,255,255,.13);border-radius:14px;padding:12px 16px;margin-top:16px;font-size:14.5px;line-height:1.55}
-a{color:#ffe082}
-footer{margin-top:16px;font-size:13px;opacity:.85}
+.pill{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;min-width:100px;text-align:center;backdrop-filter:blur(4px)}
+.pill small{display:block;font-size:10.5px;opacity:.85;text-transform:uppercase;letter-spacing:1.2px}
+.pill.low{color:#ffe082;border-color:#ffe082;animation:pulse .7s infinite alternate}
+@keyframes pulse{to{transform:scale(1.07)}}
+#wrap{position:relative;width:min(94vw,470px)}
+#board{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;width:100%;aspect-ratio:1;background:rgba(20,0,35,.45);padding:8px;border-radius:20px;box-shadow:0 16px 38px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.15);touch-action:none}
+.cell{border:none;cursor:pointer;position:relative;padding:0;transition:transform .18s ease,opacity .18s ease;will-change:transform}
+.cell::after{content:'';position:absolute;inset:13% 15% auto 15%;height:32%;border-radius:50%;background:rgba(255,255,255,.6);transform:rotate(-18deg);pointer-events:none}
+.cell.sel{box-shadow:0 0 0 3px #fff,0 0 18px 5px #ffe082;transform:scale(1.14) rotate(-3deg);z-index:3}
+.cell.pop{transform:scale(1.35) rotate(14deg);opacity:0}
+.cell.fall{animation:fall .32s ease}
+@keyframes fall{from{transform:translateY(-46px);opacity:.2}}
+.cell.hint{animation:hintA .55s ease-in-out 4}
+@keyframes hintA{50%{transform:scale(1.16);box-shadow:0 0 0 3px #ffe082}}
+.c0{background:radial-gradient(circle at 34% 28%,#ffcdd2,#e53935 68%);border-radius:26%}
+.c1{background:radial-gradient(circle at 34% 28%,#ffe0b2,#fb8c00 68%);border-radius:50%}
+.c2{background:radial-gradient(circle at 34% 28%,#fff9c4,#f9a825 70%);clip-path:polygon(50% 1%,99% 50%,50% 99%,1% 50%)}
+.c3{background:radial-gradient(circle at 34% 28%,#c8e6c9,#43a047 68%);border-radius:26% 26% 26% 4px}
+.c4{background:radial-gradient(circle at 34% 28%,#bbdefb,#1e88e5 68%);border-radius:50% 50% 50% 6px}
+.c5{background:radial-gradient(circle at 34% 28%,#e1bee7,#8e24aa 68%);clip-path:polygon(25% 1%,75% 1%,99% 50%,75% 99%,25% 99%,1% 50%)}
+.cell.special{box-shadow:inset 0 0 0 3px #fff,0 0 14px 3px #fff59d}
+.cell.special::before{content:'★';position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(15px,4.4vw,23px);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);z-index:2;pointer-events:none}
+.cell.bomb{box-shadow:inset 0 0 0 3px #ffe082,0 0 20px 6px #ff7043}
+.cell.bomb::before{content:'✦';font-size:clamp(19px,5.5vw,29px)}
+.float{position:absolute;font-weight:900;color:#ffe082;text-shadow:0 2px 4px rgba(0,0,0,.6);pointer-events:none;animation:floatUp 1s ease forwards;z-index:6;font-size:21px}
+@keyframes floatUp{to{transform:translateY(-54px) scale(1.25);opacity:0}}
+.bar{width:min(94vw,470px);height:15px;background:rgba(0,0,0,.4);border-radius:99px;overflow:hidden;margin:12px 0 4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#ffd54f,#ff8a65,#f06292);transition:width .45s ease}
+#msg{min-height:28px;font-weight:900;font-size:20px;text-shadow:0 2px 0 rgba(0,0,0,.35);text-align:center}
+.btns{display:flex;gap:9px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+button.act{background:#fff;color:#ad1457;border:none;font-weight:800;font-size:15px;padding:11px 19px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.32)}
+button.act:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.32)}
+.how{max-width:470px;background:rgba(255,255,255,.13);border-radius:14px;padding:12px 16px;margin-top:16px;font-size:14.5px;line-height:1.6}
+a{color:#ffe082}footer{margin-top:16px;font-size:13px;opacity:.9}
+#overlay{position:fixed;inset:0;background:rgba(25,0,40,.72);display:none;place-items:center;z-index:20;padding:18px}
+#overlay.show{display:grid}
+.card{background:linear-gradient(165deg,#fff,#ffe3f1);color:#6a1040;border-radius:24px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:zoomIn .3s ease}
+@keyframes zoomIn{from{transform:scale(.8);opacity:0}}
+.card h2{margin:0 0 8px;font-size:31px}.card p{font-size:17px;line-height:1.5}
+.stars{font-size:38px;letter-spacing:6px;color:#ffb300;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.card button{background:linear-gradient(90deg,#ec407a,#ab47bc);color:#fff;border:none;font-weight:900;font-size:18px;padding:13px 30px;border-radius:999px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.25);margin-top:8px}
 </style>
 </head>
 <body>
 <h1>🍬 Mithaas Match</h1>
-<p class="sub">Teen ya zyada ek jaise rang milao, combo banao!<br>Match 3 or more candies to score.</p>
+<p class="sub">Teen ya zyada ek jaise rang milao, special candy banao!<br>Match 3+ candies, make combos, clear the level.</p>
 <div class="hud">
   <div class="pill"><small>Score</small><span id="score">0</span></div>
   <div class="pill"><small>Level</small><span id="level">1</span></div>
-  <div class="pill"><small>Moves / Chal</small><span id="moves">25</span></div>
+  <div class="pill" id="movesPill"><small>Moves / Chal</small><span id="moves">25</span></div>
   <div class="pill"><small>Target</small><span id="target">1000</span></div>
+  <div class="pill"><small>Best</small><span id="best">0</span></div>
 </div>
-<div id="board" aria-label="Mithaas Match board"></div>
+<div id="wrap"><div id="board" aria-label="Mithaas Match board"></div></div>
 <div class="bar"><div id="fill"></div></div>
 <div id="msg"></div>
 <div class="btns">
-  <button class="act" id="restart">↻ Phir se / Restart</button>
-  <button class="act" id="sound">🔊 Awaaz / Sound: On</button>
+  <button class="act" id="restart">↻ Restart</button>
+  <button class="act" id="hintBtn">💡 Hint</button>
+  <button class="act" id="sound">🔊 Sound: On</button>
+  <button class="act" id="music">🎵 Music: Off</button>
 </div>
-<div class="how">
-<b>Kaise khelein / How to play:</b><br>
-• Ek mithaas par tap karo, phir paas wali par — dono jagah badal jayengi (ya swipe karo).<br>
-• 3 ya zyada ek rang ki mithaas ek line me mili to wo phootegi aur points milenge. 4 mile to zyada points, 5 mile to sabse zyada!<br>
-• Ek ke baad ek match bane to <b>Combo</b> — points double hote jayenge.<br>
-• Moves khatam hone se pehle Target score pura karo, agla Level khulega. Har level me target badhega.
-</div>
-<footer><a href="../">← sumanpande Games home</a> · <a href="../rupya-catch/">Rupya Catch khelo</a></footer>
+<div class="how"><b>Kaise khelein / How to play:</b><br>
+• Mithaas ko <b>swipe</b> karo ya tap karke paas wali se badlo.<br>
+• 3 mile = points · <b>4 mile = ★ Special candy</b> (phootne par poori line saaf!) · <b>5 mile = ✦ Bomb candy</b> (3×3 blast!)<br>
+• Ek ke baad ek match = <b>Combo</b>, points badhte jayenge.<br>
+• Moves khatam hone se pehle Target pura karo — stars ke saath agla Level!</div>
+<footer><a href="../">← sumanpande Games home</a> · <a href="../rupya-catch/">Rupya Catch</a> · <a href="../memory-match.html">Memory Match</a></footer>
+<div id="overlay"><div class="card"><div class="stars" id="ovStars"></div><h2 id="ovTitle"></h2><p id="ovText"></p><button id="ovBtn"></button></div></div>
 <script>
-const N=8,TYPES=6;let grid=[],score=0,level=1,moves=25,target=1000,sel=null,busy=false,soundOn=true,levelStart=0;
-const $=id=>document.getElementById(id),board=$('board');
-let AC=null;function beep(f,d=.09){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.14,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-const rnd=()=>Math.floor(Math.random()*TYPES);
-function makeGrid(){grid=[];for(let r=0;r<N;r++){grid.push([]);for(let c=0;c<N;c++){let v;do{v=rnd()}while((c>1&&grid[r][c-1]===v&&grid[r][c-2]===v)||(r>1&&grid[r-1][c]===v&&grid[r-2][c]===v));grid[r].push(v)}}}
-function draw(popSet){board.innerHTML='';for(let r=0;r<N;r++)for(let c=0;c<N;c++){const b=document.createElement('button');b.className='cell c'+grid[r][c]+(sel&&sel[0]===r&&sel[1]===c?' sel':'')+(popSet&&popSet.has(r+','+c)?' pop':'');b.setAttribute('aria-label','candy '+(r+1)+','+(c+1));b.onclick=()=>tap(r,c);b.onpointerdown=e=>{b.dataset.x=e.clientX;b.dataset.y=e.clientY};b.onpointerup=e=>{const dx=e.clientX-(+b.dataset.x||0),dy=e.clientY-(+b.dataset.y||0);if(Math.max(Math.abs(dx),Math.abs(dy))>24){const dr=Math.abs(dy)>Math.abs(dx)?Math.sign(dy):0,dc=dr?0:Math.sign(dx);trySwap(r,c,r+dr,c+dc)}};board.appendChild(b)}
- $('score').textContent=score;$('level').textContent=level;$('moves').textContent=moves;$('target').textContent=target;$('fill').style.width=Math.min(100,Math.max(0,(score-levelStart)/(target-levelStart)*100))+'%'}
-function findMatches(){const s=new Set();for(let r=0;r<N;r++){let run=1;for(let c=1;c<=N;c++){if(c<N&&grid[r][c]===grid[r][c-1])run++;else{if(run>=3)for(let k=1;k<=run;k++)s.add(r+','+(c-k));run=1}}}
- for(let c=0;c<N;c++){let run=1;for(let r=1;r<=N;r++){if(r<N&&grid[r][c]===grid[r-1][c])run++;else{if(run>=3)for(let k=1;k<=run;k++)s.add((r-k)+','+c);run=1}}}return s}
+'use strict';
+const N=8,TYPES=6;
+let grid=[],special={},score=0,level=1,moves=25,target=1000,levelStart=0,sel=null,busy=false,soundOn=true,best=+(localStorage.getItem('mithaasBest')||0);
+const $=id=>document.getElementById(id),board=$('board'),wrap=$('wrap');
+let AC=null,musicTimer=null,musicOn=false,noteI=0;
+function tone(f,d=.1,type='sine',vol=.13){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type=type;g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const NOTES=[523,587,659,784,659,587,523,440];
+function toggleMusic(){musicOn=!musicOn;$('music').textContent=musicOn?'🎵 Music: On':'🎵 Music: Off';
+ if(musicOn){const play=()=>{if(soundOn)tone(NOTES[noteI++%NOTES.length],.42,'triangle',.05)};play();musicTimer=setInterval(play,460)}else clearInterval(musicTimer)}
+const rnd=()=>Math.floor(Math.random()*TYPES),key=(r,c)=>r+','+c;
+function makeGrid(){grid=[];special={};for(let r=0;r<N;r++){grid.push([]);for(let c=0;c<N;c++){let v;do{v=rnd()}while((c>1&&grid[r][c-1]===v&&grid[r][c-2]===v)||(r>1&&grid[r-1][c]===v&&grid[r-2][c]===v));grid[r].push(v)}}
+ if(!findMove())makeGrid()}
+function draw(popSet,fallSet,hintSet){board.innerHTML='';
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){const b=document.createElement('button');const sp=special[key(r,c)];
+  b.className='cell c'+grid[r][c]+(sp==='line'?' special':sp==='bomb'?' special bomb':'')+(sel&&sel[0]===r&&sel[1]===c?' sel':'')+(popSet&&popSet.has(key(r,c))?' pop':'')+(fallSet&&fallSet.has(key(r,c))?' fall':'')+(hintSet&&hintSet.has(key(r,c))?' hint':'');
+  b.setAttribute('aria-label','candy '+(r+1)+','+(c+1));
+  b.onclick=()=>tap(r,c);
+  b.onpointerdown=e=>{b.dataset.x=e.clientX;b.dataset.y=e.clientY};
+  b.onpointerup=e=>{const dx=e.clientX-(+b.dataset.x||0),dy=e.clientY-(+b.dataset.y||0);
+   if(Math.max(Math.abs(dx),Math.abs(dy))>22){const dr=Math.abs(dy)>Math.abs(dx)?Math.sign(dy):0,dc=dr?0:Math.sign(dx);trySwap(r,c,r+dr,c+dc)}};
+  board.appendChild(b)}
+ $('score').textContent=score;$('level').textContent=level;$('moves').textContent=moves;$('target').textContent=target;$('best').textContent=best;
+ $('movesPill').classList.toggle('low',moves<=5);
+ $('fill').style.width=Math.min(100,Math.max(0,(score-levelStart)/(target-levelStart)*100))+'%'}
+function findRuns(){const runs=[];
+ for(let r=0;r<N;r++){let s=0;for(let c=1;c<=N;c++){if(c===N||grid[r][c]!==grid[r][s]){if(c-s>=3)runs.push({cells:Array.from({length:c-s},(_,i)=>[r,s+i]),dir:'h'});s=c}}}
+ for(let c=0;c<N;c++){let s=0;for(let r=1;r<=N;r++){if(r===N||grid[r][c]!==grid[s][c]){if(r-s>=3)runs.push({cells:Array.from({length:r-s},(_,i)=>[s+i,c]),dir:'v'});s=r}}}
+ return runs}
+function expandSpecials(set){let grew=true;while(grew){grew=false;[...set].forEach(k=>{const sp=special[k];if(!sp)return;const[r,c]=k.split(',').map(Number);
+ const add=(rr,cc)=>{if(rr>=0&&cc>=0&&rr<N&&cc<N&&!set.has(key(rr,cc))){set.add(key(rr,cc));grew=true}};
+ if(sp==='line'){for(let i=0;i<N;i++){add(r,i);add(i,c)}}
+ if(sp==='bomb'){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)add(r+dr,c+dc)}})}return set}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function resolve(){let combo=0;while(true){const m=findMatches();if(!m.size)break;combo++;const pts=m.size*10*combo+(m.size>3?(m.size-3)*30:0);score+=pts;beep(440+combo*120,.12);$('msg').textContent=combo>1?('🔥 Combo x'+combo+'! +'+pts):('+'+pts+' points!');draw(m);await wait(240);
- m.forEach(k=>{const[r,c]=k.split(',').map(Number);grid[r][c]=-1});
- for(let c=0;c<N;c++){const col=[];for(let r=N-1;r>=0;r--)if(grid[r][c]>=0)col.push(grid[r][c]);while(col.length<N)col.push(rnd());for(let r=N-1,i=0;r>=0;r--,i++)grid[r][c]=col[i]}
- draw();await wait(200)}}
-async function trySwap(r1,c1,r2,c2){if(busy||r2<0||c2<0||r2>=N||c2>=N||moves<=0)return;busy=true;sel=null;[grid[r1][c1],grid[r2][c2]]=[grid[r2][c2],grid[r1][c1]];draw();await wait(170);
- if(!findMatches().size){[grid[r1][c1],grid[r2][c2]]=[grid[r2][c2],grid[r1][c1]];beep(180,.1);$('msg').textContent='Match nahi bana — dusri chal try karo!';draw();busy=false;return}
- moves--;beep(660,.08);await resolve();draw();busy=false;checkEnd()}
-function tap(r,c){if(busy||moves<=0)return;if(!sel){sel=[r,c];beep(520,.05);draw();return}const[a,b]=sel;if(a===r&&b===c){sel=null;draw();return}
+function floatText(txt,r,c){const el=document.createElement('div');el.className='float';el.textContent=txt;
+ el.style.left=(c/N*100)+'%';el.style.top=(r/N*100)+'%';wrap.appendChild(el);setTimeout(()=>el.remove(),1000)}
+async function resolve(swapped){let combo=0;
+ while(true){const runs=findRuns();if(!runs.length)break;combo++;
+  const set=new Set();runs.forEach(run=>run.cells.forEach(([r,c])=>set.add(key(r,c))));
+  // special candy creation: longest run 4 -> line, 5+ -> bomb, placed at swapped cell if in run else middle
+  let create=null;const longest=runs.reduce((a,b)=>b.cells.length>a.cells.length?b:a,runs[0]);
+  if(longest.cells.length>=4){let pos=longest.cells[Math.floor(longest.cells.length/2)];
+   if(swapped)for(const s of swapped)if(longest.cells.some(([r,c])=>r===s[0]&&c===s[1]))pos=s;
+   create={r:pos[0],c:pos[1],type:longest.cells.length>=5?'bomb':'line',color:grid[pos[0]][pos[1]]};
+   set.delete(key(pos[0],pos[1]))}
+  expandSpecials(set);if(create)set.delete(key(create.r,create.c));
+  const pts=set.size*10*combo+(longest.cells.length>3?(longest.cells.length-3)*40:0);
+  score+=pts;tone(440+combo*130,.13,'sine',.15);if(create)tone(990,.22,'triangle',.16);
+  $('msg').textContent=create?(create.type==='bomb'?'✦ Bomb candy bani! +'+pts:'★ Special candy bani! +'+pts):combo>1?('🔥 Combo x'+combo+'! +'+pts):('+'+pts+' points!');
+  const first=[...set][0];if(first){const[r,c]=first.split(',').map(Number);floatText('+'+pts,r,c)}
+  draw(set);await wait(260);
+  set.forEach(k=>{const[r,c]=k.split(',').map(Number);grid[r][c]=-1;delete special[k]});
+  if(create)special[key(create.r,create.c)]=create.type;
+  const fell=new Set();
+  for(let c=0;c<N;c++){const col=[];for(let r=N-1;r>=0;r--)if(grid[r][c]>=0)col.push({v:grid[r][c],sp:special[key(r,c)]});
+   for(let r=N-1,i=0;r>=0;r--,i++){const item=col[i]||{v:rnd()};grid[r][c]=item.v;
+    if(item.sp)special[key(r,c)]=item.sp;else delete special[key(r,c)];
+    if(!col[i])fell.add(key(r,c))}}
+  draw(null,fell);await wait(230);swapped=null}
+ if(!findMove()){$('msg').textContent='Koi chal nahi bachi — board shuffle ho gaya! 🔀';await wait(500);makeGrid();draw()}}
+function findMove(){for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(r2>=N||c2>=N)continue;
+ [grid[r][c],grid[r2][c2]]=[grid[r2][c2],grid[r][c]];const ok=findRuns().length>0;[grid[r][c],grid[r2][c2]]=[grid[r2][c2],grid[r][c]];
+ if(ok)return[[r,c],[r2,c2]]}return null}
+async function trySwap(r1,c1,r2,c2){if(busy||r2<0||c2<0||r2>=N||c2>=N||moves<=0)return;busy=true;sel=null;
+ const s1=special[key(r1,c1)],s2=special[key(r2,c2)];
+ [grid[r1][c1],grid[r2][c2]]=[grid[r2][c2],grid[r1][c1]];
+ if(s2)special[key(r1,c1)]=s2;else delete special[key(r1,c1)];
+ if(s1)special[key(r2,c2)]=s1;else delete special[key(r2,c2)];
+ draw();await wait(180);
+ if(!findRuns().length){[grid[r1][c1],grid[r2][c2]]=[grid[r2][c2],grid[r1][c1]];
+  if(s1)special[key(r1,c1)]=s1;else delete special[key(r1,c1)];
+  if(s2)special[key(r2,c2)]=s2;else delete special[key(r2,c2)];
+  tone(175,.11);$('msg').textContent='Match nahi bana — dusri chal try karo!';draw();busy=false;return}
+ moves--;tone(660,.08);await resolve([[r1,c1],[r2,c2]]);draw();busy=false;checkEnd()}
+function tap(r,c){if(busy||moves<=0)return;if(!sel){sel=[r,c];tone(540,.05);draw();return}
+ const[a,b]=sel;if(a===r&&b===c){sel=null;draw();return}
  if(Math.abs(a-r)+Math.abs(b-c)===1)trySwap(a,b,r,c);else{sel=[r,c];draw()}}
-function checkEnd(){if(score>=target){level++;levelStart=score;target=score+1000+(level-1)*500;moves=25;$('msg').textContent='🎉 Level '+(level-1)+' pura! Ab Level '+level;beep(880,.25);makeGrid();draw();return}
- if(moves<=0){$('msg').textContent='Khel khatam! Score: '+score+' — Restart dabakar phir khelo 🏆';beep(300,.3)}}
+function showOverlay(stars,title,text,btn,fn){$('ovStars').textContent=stars;$('ovTitle').textContent=title;$('ovText').innerHTML=text;$('ovBtn').textContent=btn;
+ $('overlay').classList.add('show');$('ovBtn').onclick=()=>{$('overlay').classList.remove('show');fn()}}
+function checkEnd(){if(score>best){best=score;localStorage.setItem('mithaasBest',best)}
+ if(score>=target){const over=moves,stars=over>=10?'★★★':over>=5?'★★☆':'★☆☆';tone(880,.3,'triangle',.16);setTimeout(()=>tone(1175,.35,'triangle',.16),160);
+  showOverlay(stars,'🎉 Level '+level+' Pura!','Score: <b>'+score+'</b> · Bachi hui chal: <b>'+over+'</b><br>Shabash! Agla level thoda aur mushkil hoga.','Agla Level ▶',()=>{
+   level++;levelStart=score;target=score+1000+(level-1)*500;moves=25;sel=null;$('msg').textContent='Level '+level+' shuru!';makeGrid();draw()});draw();return}
+ if(moves<=0){tone(300,.35);
+  showOverlay('☆☆☆','Khel Khatam!','Score: <b>'+score+'</b> · Target tha: <b>'+target+'</b><br>Koi baat nahi, phir try karo — tum kar sakte ho! 💪','Phir Khelo ↻',restart);draw()}}
 function restart(){score=0;level=1;moves=25;target=1000;levelStart=0;sel=null;busy=false;$('msg').textContent='';makeGrid();draw()}
 $('restart').onclick=restart;
-$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Awaaz / Sound: On':'🔇 Awaaz / Sound: Off'};
+$('hintBtn').onclick=()=>{if(busy)return;const m=findMove();if(m){draw(null,null,new Set(m.map(([r,c])=>key(r,c))));$('msg').textContent='💡 In dono ko badlo!';tone(760,.1)}setTimeout(()=>draw(),2300)};
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Sound: On':'🔇 Sound: Off'};
+$('music').onclick=toggleMusic;
 makeGrid();draw();
 </script>
 </body>
